@@ -1,0 +1,184 @@
+:root {
+  --bg: #0f1419;
+  --panel: #1a212b;
+  --panel-2: #222c39;
+  --text: #e6edf3;
+  --muted: #9aa7b4;
+  --border: #2d3947;
+  --accent: #4cc9f0;
+  --setup-a: #4cc9f0;
+  --setup-b: #f4a259;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.site-header {
+  padding: 2rem 1.25rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.site-header h1 { margin: 0; font-size: 2rem; }
+.tagline { color: var(--muted); margin: 0.25rem 0 0; }
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.intro h2 { margin-top: 0; }
+.intro p { color: var(--muted); max-width: 60ch; }
+
+.setups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+@media (max-width: 680px) {
+  .setups { grid-template-columns: 1fr; }
+}
+
+.setup-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem;
+}
+
+.setup-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex: none;
+}
+.swatch[data-setup-color="A"] { background: var(--setup-a); }
+.swatch[data-setup-color="B"] { background: var(--setup-b); }
+
+.setup-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed transparent;
+  color: var(--text);
+  padding: 2px 0;
+  flex: 1;
+  min-width: 0;
+}
+.setup-name:hover { border-bottom-color: var(--border); }
+.setup-name:focus { outline: none; border-bottom-color: var(--accent); }
+
+label {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+label small {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+}
+
+input[type="text"] {
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+input.invalid { border-color: #e5534b; }
+
+code {
+  background: var(--panel-2);
+  padding: 0 0.3em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+.toggle-b {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.toggle-b:hover { border-color: var(--accent); }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+.stats b { color: var(--text); }
+
+.chart-section h3 { margin-bottom: 0.25rem; }
+.hint { color: var(--muted); font-size: 0.85rem; margin-top: 0; }
+
+#chart {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem 0.5rem;
+  overflow-x: auto;
+}
+
+.error {
+  color: #ff9a93;
+  background: rgba(229, 83, 75, 0.12);
+  border: 1px solid rgba(229, 83, 75, 0.4);
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+}
+
+.site-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+/* SVG chart bits */
+.track-label { fill: var(--text); font-size: 13px; font-weight: 600; }
+.axis-line { stroke: var(--border); stroke-width: 1; }
+.axis-tick { stroke: var(--border); stroke-width: 1; }
+.axis-text { fill: var(--muted); font-size: 11px; }
+.range-bar-a { stroke: var(--setup-a); stroke-width: 3; stroke-linecap: round; }
+.range-bar-b { stroke: var(--setup-b); stroke-width: 3; stroke-linecap: round; }
+.dot-a { fill: var(--setup-a); }
+.dot-b { fill: var(--setup-b); }
+.dot-label { fill: var(--muted); font-size: 9px; text-anchor: middle; }

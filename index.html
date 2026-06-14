@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bike Utils — Gear Ratio Visualizer</title>
+  <meta name="description" content="Visualize and compare the gear ratio range of your bike's cassette and chainrings." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🚲 Bike Utils</h1>
+    <p class="tagline">Simple tools for cyclists. More coming soon (climbs!).</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h2>Gear Ratio Visualizer</h2>
+      <p>
+        Enter your chainring(s) and cassette tooth counts to see the spread of gear
+        ratios your drivetrain can produce. Add a second setup to compare them
+        side by side.
+      </p>
+    </section>
+
+    <div class="setups">
+      <!-- Setup A -->
+      <section class="setup-card" data-setup="A">
+        <div class="setup-head">
+          <span class="swatch" data-setup-color="A"></span>
+          <input class="setup-name" type="text" value="Setup A" aria-label="Setup A name" />
+        </div>
+
+        <label>
+          Chainring(s) — front
+          <input class="chainrings" type="text" value="50, 34"
+                 placeholder="e.g. 50, 34" inputmode="numeric" />
+          <small>Comma-separated tooth counts (e.g. <code>53, 39</code> or <code>42</code>).</small>
+        </label>
+
+        <label>
+          Cassette — rear
+          <input class="cassette" type="text" value="11, 12, 13, 14, 15, 17, 19, 21, 23, 25, 28"
+                 placeholder="e.g. 11, 12, ... 28" inputmode="numeric" />
+          <small>Comma-separated cog tooth counts, smallest to largest.</small>
+        </label>
+
+        <div class="stats" data-stats="A"></div>
+      </section>
+
+      <!-- Setup B -->
+      <section class="setup-card optional" data-setup="B">
+        <div class="setup-head">
+          <span class="swatch" data-setup-color="B"></span>
+          <input class="setup-name" type="text" value="Setup B" aria-label="Setup B name" />
+          <button class="toggle-b" type="button" aria-expanded="false">Add comparison</button>
+        </div>
+
+        <div class="setup-body" hidden>
+          <label>
+            Chainring(s) — front
+            <input class="chainrings" type="text" value="50, 34"
+                   placeholder="e.g. 50, 34" inputmode="numeric" />
+            <small>Comma-separated tooth counts.</small>
+          </label>
+
+          <label>
+            Cassette — rear
+            <input class="cassette" type="text" value="10, 12, 14, 16, 18, 21, 24, 28, 33"
+                   placeholder="e.g. 10, 12, ... 33" inputmode="numeric" />
+            <small>Comma-separated cog tooth counts, smallest to largest.</small>
+          </label>
+
+          <div class="stats" data-stats="B"></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="chart-section">
+      <h3>Gear ratio spread</h3>
+      <p class="hint">
+        Each dot is one chainring × cog combination, placed by its ratio.
+        The bar shows each setup's full range (lowest&nbsp;→&nbsp;highest gear).
+      </p>
+      <div id="chart" aria-label="Gear ratio chart"></div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Bike Utils · open source · runs entirely in your browser.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
